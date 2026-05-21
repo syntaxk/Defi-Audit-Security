@@ -1,0 +1,186 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-05-21",
+  "patterns": {
+    "reentrancy": {
+      "name": "Reentrancy Attack",
+      "severity": "critical",
+      "description": "Function makes external call before state update, allowing recursive calls to drain funds",
+      "detectionPatterns": ["\\.call\\{value", "\\.transfer\\(", "\\.send\\(", "withdraw.*external"],
+      "defiContext": ["withdraw", "redeem", "liquidate", "borrow"],
+      "cweId": "CWE-841",
+      "cvssScore": 9.5
+    },
+    "integer_overflow": {
+      "name": "Integer Overflow/Underflow",
+      "severity": "high",
+      "description": "Arithmetic operations without overflow protection can wrap around",
+      "detectionPatterns": ["unchecked", "\\+\\+", "\\-\\-", "\\* ", "unchecked\\s*\\{"],
+      "defiContext": ["balance", "amount", "supply", "total"],
+      "cweId": "CWE-190",
+      "cvssScore": 8.0
+    },
+    "flash_loan_attack": {
+      "name": "Flash Loan Attack Vector",
+      "severity": "critical",
+      "description": "Protocol vulnerable to flash loan exploitation for price manipulation or governance attacks",
+      "detectionPatterns": ["flashLoan", "flash", "executeOperation", "callback"],
+      "defiContext": ["oracle", "price", "liquidat", "governance", "vote"],
+      "cweId": "CWE-682",
+      "cvssScore": 9.0
+    },
+    "oracle_manipulation": {
+      "name": "Oracle Manipulation",
+      "severity": "critical",
+      "description": "Price oracle can be manipulated via spot price reliance or single-source feeds",
+      "detectionPatterns": ["getReserves", "getAmountOut", "spotPrice", "balanceOf"],
+      "defiContext": ["oracle", "price", "liquidat", "collateral", "borrow"],
+      "cweId": "CWE-682",
+      "cvssScore": 9.5
+    },
+    "price_manipulation": {
+      "name": "Price Manipulation",
+      "severity": "critical",
+      "description": "Token price can be artificially inflated or deflated through AMM manipulation",
+      "detectionPatterns": ["addLiquidity", "removeLiquidity", "mint", "burn", "swap"],
+      "defiContext": ["price", "oracle", "value", "rate", "exchange"],
+      "cweId": "CWE-682",
+      "cvssScore": 9.0
+    },
+    "access_control": {
+      "name": "Access Control Vulnerability",
+      "severity": "high",
+      "description": "Critical function lacks proper access modifier or uses weak authentication",
+      "detectionPatterns": ["function\\s+\\w+\\s*\\([^)]*\\)\\s+(external|public)\\s+(?!.*(?:onlyOwner|onlyAdmin|require\\s*\\(\\s*msg\\.sender))"],
+      "defiContext": ["admin", "owner", "governance", "pause", "withdraw", "mint"],
+      "cweId": "CWE-284",
+      "cvssScore": 8.5
+    },
+    "front_running": {
+      "name": "Front-Running Vulnerability",
+      "severity": "medium",
+      "description": "Transaction ordering can be exploited by miners or MEV bots",
+      "detectionPatterns": ["swap", "trade", "exchange", "deadline"],
+      "defiContext": ["swap", "trade", "slippage", "mempool"],
+      "cweId": "CWE-362",
+      "cvssScore": 6.0
+    },
+    "unchecked_return": {
+      "name": "Unchecked Return Values",
+      "severity": "high",
+      "description": "Return values from external calls are not checked, leading to silent failures",
+      "detectionPatterns": ["\\.call\\(", "\\.send\\(", "delegatecall"],
+      "defiContext": ["transfer", "approve", "withdraw", "send"],
+      "cweId": "CWE-252",
+      "cvssScore": 7.5
+    },
+    "tx_origin": {
+      "name": "tx.origin Authentication",
+      "severity": "high",
+      "description": "Using tx.origin for authentication allows phishing attacks via malicious contracts",
+      "detectionPatterns": ["tx\\.origin"],
+      "defiContext": ["auth", "owner", "admin", "require"],
+      "cweId": "CWE-477",
+      "cvssScore": 7.0
+    },
+    "delegatecall": {
+      "name": "Delegatecall Injection",
+      "severity": "critical",
+      "description": "Unsafe delegatecall to user-controlled address can hijack contract execution",
+      "detectionPatterns": ["delegatecall"],
+      "defiContext": ["proxy", "implementation", "upgrade", "library"],
+      "cweId": "CWE-829",
+      "cvssScore": 9.0
+    },
+    "storage_collision": {
+      "name": "Storage Collision",
+      "severity": "high",
+      "description": "Proxy and implementation contract storage layouts collide, corrupting state",
+      "detectionPatterns": ["delegatecall", "proxy", "implementation"],
+      "defiContext": ["upgrade", "proxy", "storage", "slot"],
+      "cweId": "CWE-131",
+      "cvssScore": 8.0
+    },
+    "proxy_upgrade": {
+      "name": "Proxy Upgrade Vulnerability",
+      "severity": "critical",
+      "description": "Proxy upgrade mechanism can be exploited to point to malicious implementation",
+      "detectionPatterns": ["upgradeTo", "upgradeToAndCall", "implementation"],
+      "defiContext": ["proxy", "upgrade", "admin", "governance"],
+      "cweId": "CWE-284",
+      "cvssScore": 9.5
+    },
+    "governance_attack": {
+      "name": "Governance Attack",
+      "severity": "high",
+      "description": "Governance mechanism can be manipulated via flash loans or vote buying",
+      "detectionPatterns": ["propose", "castVote", "execute", "delegate"],
+      "defiContext": ["governance", "vote", "proposal", "treasury"],
+      "cweId": "CWE-682",
+      "cvssScore": 8.0
+    },
+    "sandwich_attack": {
+      "name": "Sandwich Attack",
+      "severity": "medium",
+      "description": "Transaction can be sandwiched between attacker transactions for profit extraction",
+      "detectionPatterns": ["swap", "exchange"],
+      "defiContext": ["slippage", "deadline", "amountOut", "amountIn"],
+      "cweId": "CWE-362",
+      "cvssScore": 5.5
+    },
+    "dos_gas": {
+      "name": "Denial of Service (Gas)",
+      "severity": "medium",
+      "description": "Unbounded loops or operations that consume excessive gas can block transactions",
+      "detectionPatterns": ["for\\s*\\(", "while\\s*\\(", "\\.length"],
+      "defiContext": ["array", "list", "batch", "iterate"],
+      "cweId": "CWE-400",
+      "cvssScore": 5.0
+    },
+    "replay_attack": {
+      "name": "Signature Replay Attack",
+      "severity": "high",
+      "description": "Signed messages can be replayed because nonce or deadline is not enforced",
+      "detectionPatterns": ["ecrecover", "ECDSA", "signature", "permit"],
+      "defiContext": ["permit", "approve", "meta-transaction", "signature"],
+      "cweId": "CWE-294",
+      "cvssScore": 7.5
+    },
+    "liquidity_drain": {
+      "name": "Liquidity Drain",
+      "severity": "critical",
+      "description": "Protocol liquidity can be drained through a combination of vulnerabilities",
+      "detectionPatterns": ["withdraw", "redeem", "burn", "transfer"],
+      "defiContext": ["liquidity", "pool", "reserve", "vault", "balance"],
+      "cweId": "CWE-682",
+      "cvssScore": 9.5
+    },
+    "flash_loan_price": {
+      "name": "Flash Loan Price Manipulation",
+      "severity": "critical",
+      "description": "Flash loans used to manipulate AMM spot prices that feed into protocol logic",
+      "detectionPatterns": ["flashLoan", "getReserves", "getAmountOut"],
+      "defiContext": ["price", "oracle", "swap", "liquidity"],
+      "cweId": "CWE-682",
+      "cvssScore": 9.0
+    },
+    "yield_vulnerability": {
+      "name": "Yield Vulnerability",
+      "severity": "high",
+      "description": "Yield calculations can be manipulated through donation attacks or price inflation",
+      "detectionPatterns": ["pricePerShare", "totalAssets", "exchangeRate", "earn"],
+      "defiContext": ["yield", "vault", "reward", "interest", "rate"],
+      "cweId": "CWE-682",
+      "cvssScore": 8.0
+    },
+    "first_depositor": {
+      "name": "First Depositor Attack",
+      "severity": "high",
+      "description": "First depositor can manipulate share price by donating tokens directly to the vault",
+      "detectionPatterns": ["deposit", "mint", "share", "pricePerShare"],
+      "defiContext": ["vault", "deposit", "share", "totalSupply"],
+      "cweId": "CWE-682",
+      "cvssScore": 7.5
+    }
+  }
+}

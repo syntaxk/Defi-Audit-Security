@@ -1,0 +1,40 @@
+{
+  "name": "defi-security-auditor",
+  "version": "1.0.0",
+  "description": "AI-powered DeFi Security Auditor for Multi-chain Lending & DEX protocols",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "scan": "ts-node src/commands/scan.ts",
+    "test-exploit": "ts-node src/commands/test-exploit.ts",
+    "dashboard": "cd dashboard/frontend && npm run dev",
+    "api": "cd dashboard/api && uvicorn main:app --reload"
+  },
+  "dependencies": {
+    "@ethersproject/abi": "^5.7.0",
+    "@ethersproject/providers": "^5.7.2",
+    "axios": "^1.6.0",
+    "chalk": "^4.1.2",
+    "commander": "^11.1.0",
+    "dotenv": "^16.3.1",
+    "ethers": "^6.9.0",
+    "inquirer": "^8.2.6",
+    "ora": "^5.4.1",
+    "pino": "^8.17.0",
+    "pino-pretty": "^10.3.0",
+    "ws": "^8.14.2",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/ws": "^8.5.10",
+    "puppeteer": "^25.0.4",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

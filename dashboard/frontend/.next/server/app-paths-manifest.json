@@ -1,0 +1,9 @@
+{
+  "/page": "app/page.js",
+  "/scan/page": "app/scan/page.js",
+  "/vulnerabilities/page": "app/vulnerabilities/page.js",
+  "/history/page": "app/history/page.js",
+  "/scan/[id]/page": "app/scan/[id]/page.js",
+  "/protocols/page": "app/protocols/page.js",
+  "/exploits/page": "app/exploits/page.js"
+}
